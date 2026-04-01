@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mental — Instrumentos Financieros para Gestión de Riesgo Cambiario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0c0f1a;
+    --bg-card: #141829;
+    --bg-card-hover: #1a1f36;
+    --text: #e2e6f0;
+    --text-dim: #8890a8;
+    --accent-forward: #f59e0b;
+    --accent-forward-glow: rgba(245, 158, 11, 0.15);
+    --accent-swap: #06b6d4;
+    --accent-swap-glow: rgba(6, 182, 212, 0.15);
+    --accent-future: #a78bfa;
+    --accent-future-glow: rgba(167, 139, 250, 0.15);
+    --center: #f43f5e;
+    --center-glow: rgba(244, 63, 94, 0.25);
+    --border: rgba(255,255,255,0.06);
+    --radius: 14px;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(245, 158, 11, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(167, 139, 250, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header .tag {
+    display: inline-block;
+    background: rgba(244, 63, 94, 0.12);
+    color: var(--center);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #c4c9da 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  header p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ─── CENTER NODE ─── */
+  .center-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(244, 63, 94, 0.04));
+    border: 1.5px solid rgba(244, 63, 94, 0.25);
+    border-radius: 100px;
+    padding: 14px 32px;
+    width: fit-content;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 40px var(--center-glow);
+    animation: pulse-center 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-center {
+    0%, 100% { box-shadow: 0 0 40px var(--center-glow); }
+    50% { box-shadow: 0 0 60px var(--center-glow), 0 0 80px rgba(244, 63, 94, 0.1); }
+  }
+
+  .center-node .icon { font-size: 1.5rem; }
+  .center-node span {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── CONNECTOR LINES ─── */
+  .connectors {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .connector-line {
+    width: 2px;
+    height: 40px;
+    border-radius: 2px;
+  }
+  .connector-line.fw { background: linear-gradient(to bottom, var(--center), var(--accent-forward)); margin-right: 200px; }
+  .connector-line.sw { background: linear-gradient(to bottom, var(--center), var(--accent-swap)); }
+  .connector-line.ft { background: linear-gradient(to bottom, var(--center), var(--accent-future)); margin-left: 200px; }
+
+  /* ─── GRID ─── */
+  .instruments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 1024px) {
+    .instruments-grid { grid-template-columns: 1fr; gap: 28px; }
+    .connectors { display: none; }
+  }
+
+  /* ─── INSTRUMENT COLUMN ─── */
+  .instrument {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .instrument-header {
+    text-align: center;
+    padding: 24px 20px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .instrument-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .instrument-header .emoji { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .instrument-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+  .instrument-header .subtitle {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* Forward */
+  .instrument.forward .instrument-header {
+    background: linear-gradient(160deg, rgba(245,158,11,0.1), rgba(245,158,11,0.02));
+    border-color: rgba(245,158,11,0.2);
+    box-shadow: 0 4px 30px var(--accent-forward-glow);
+  }
+  .instrument.forward .instrument-header h2 { color: var(--accent-forward); }
+  .instrument.forward .instrument-header .subtitle { color: rgba(245,158,11,0.7); }
+  .instrument.forward .card { border-color: rgba(245,158,11,0.1); }
+  .instrument.forward .card:hover { border-color: rgba(245,158,11,0.25); box-shadow: 0 4px 24px var(--accent-forward-glow); }
+  .instrument.forward .card .card-icon { background: rgba(245,158,11,0.1); color: var(--accent-forward); }
+  .instrument.forward .card h3 { color: var(--accent-forward); }
+
+  /* Swap */
+  .instrument.swap .instrument-header {
+    background: linear-gradient(160deg, rgba(6,182,212,0.1), rgba(6,182,212,0.02));
+    border-color: rgba(6,182,212,0.2);
+    box-shadow: 0 4px 30px var(--accent-swap-glow);
+  }
+  .instrument.swap .instrument-header h2 { color: var(--accent-swap); }
+  .instrument.swap .instrument-header .subtitle { color: rgba(6,182,212,0.7); }
+  .instrument.swap .card { border-color: rgba(6,182,212,0.1); }
+  .instrument.swap .card:hover { border-color: rgba(6,182,212,0.25); box-shadow: 0 4px 24px var(--accent-swap-glow); }
+  .instrument.swap .card .card-icon { background: rgba(6,182,212,0.1); color: var(--accent-swap); }
+  .instrument.swap .card h3 { color: var(--accent-swap); }
+
+  /* Future */
+  .instrument.future .instrument-header {
+    background: linear-gradient(160deg, rgba(167,139,250,0.1), rgba(167,139,250,0.02));
+    border-color: rgba(167,139,250,0.2);
+    box-shadow: 0 4px 30px var(--accent-future-glow);
+  }
+  .instrument.future .instrument-header h2 { color: var(--accent-future); }
+  .instrument.future .instrument-header .subtitle { color: rgba(167,139,250,0.7); }
+  .instrument.future .card { border-color: rgba(167,139,250,0.1); }
+  .instrument.future .card:hover { border-color: rgba(167,139,250,0.25); box-shadow: 0 4px 24px var(--accent-future-glow); }
+  .instrument.future .card .card-icon { background: rgba(167,139,250,0.1); color: var(--accent-future); }
+  .instrument.future .card h3 { color: var(--accent-future); }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card li {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .card li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: inherit;
+    opacity: 0.5;
+  }
+
+  .card li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ─── COMPARISON TABLE ─── */
+  .comparison-section {
+    margin-top: 16px;
+  }
+
+  .comparison-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 0%, #c4c9da 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  thead th {
+    background: rgba(255,255,255,0.03);
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  thead th:nth-child(2) { color: var(--accent-forward); }
+  thead th:nth-child(3) { color: var(--accent-swap); }
+  thead th:nth-child(4) { color: var(--accent-future); }
+
+  tbody td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(255,255,255,0.015); }
+
+  tbody td:first-child {
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .instrument, .comparison-section {
+    animation: fadeUp 0.6s ease both;
+  }
+  .instrument:nth-child(1) { animation-delay: 0.1s; }
+  .instrument:nth-child(2) { animation-delay: 0.2s; }
+  .instrument:nth-child(3) { animation-delay: 0.3s; }
+  .comparison-section { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="tag">Finanzas Internacionales — UNAD 2026</div>
+    <h1>Instrumentos Financieros para la<br>Gestión del Riesgo Cambiario</h1>
+    <p>Mapa mental que detalla las características, procedimientos operativos, costos y aspectos clave de los principales instrumentos derivados utilizados en operaciones de comercio internacional.</p>
+  </header>
+
+  <!-- CENTER NODE -->
+  <div class="center-node">
+    <span class="icon">🌐</span>
+    <span>Gestión del Riesgo de Tipo de Cambio</span>
+  </div>
+
+  <!-- CONNECTORS -->
+  <div class="connectors">
+    <div class="connector-line fw"></div>
+    <div class="connector-line sw"></div>
+    <div class="connector-line ft"></div>
+  </div>
+
+  <!-- 3-COLUMN GRID -->
+  <div class="instruments-grid">
+
+    <!-- ════════ FORWARDS ════════ -->
+    <div class="instrument forward">
+      <div class="instrument-header">
+        <span class="emoji">📋</span>
+        <h2>Contratos a Plazo</h2>
+        <span class="subtitle">Forwards</span>
+      </div>
+
+      <!-- Definición -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">📌</div>
+          <h3>Definición</h3>
+        </div>
+        <ul>
+          <li>Acuerdo <strong>privado entre dos partes</strong> (OTC) para comprar o vender una divisa a un precio fijo en una fecha futura determinada.</li>
+          <li>Es el instrumento de cobertura cambiaria <strong>más utilizado</strong> por importadores y exportadores a nivel global.</li>
+        </ul>
+      </div>
+
+      <!-- Características -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">⚙️</div>
+          <h3>Características Principales</h3>
+        </div>
+        <ul>
+          <li><strong>Personalizable:</strong> monto, plazo y divisa se acuerdan a la medida de las partes.</li>
+          <li><strong>Plazo típico:</strong> de 30 días a 1 año (puede extenderse a 2+ años).</li>
+          <li><strong>No estandarizado:</strong> se negocia directamente con un banco o institución financiera.</li>
+          <li><strong>Obligatorio:</strong> ambas partes tienen la obligación de cumplir al vencimiento.</li>
+          <li><strong>Sin mercado secundario:</strong> no se puede transferir o liquidar fácilmente antes del vencimiento.</li>
+          <li><strong>Riesgo de contraparte:</strong> depende de la solvencia de la otra parte.</li>
+        </ul>
+      </div>
+
+      <!-- Procedimiento -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🔄</div>
+          <h3>Procedimiento Operativo</h3>
+        </div>
+        <ul>
+          <li><strong>1.</strong> La empresa identifica una exposición cambiaria (ej: pago a proveedor en USD en 90 días).</li>
+          <li><strong>2.</strong> Contacta a su banco y solicita cotización forward para el monto y plazo.</li>
+          <li><strong>3.</strong> El banco calcula la <strong>tasa forward</strong> usando el diferencial de tasas de interés entre ambas monedas.</li>
+          <li><strong>4.</strong> Se firma el contrato fijando: monto, tasa, fecha de entrega y modalidad (delivery o NDF).</li>
+          <li><strong>5.</strong> Al vencimiento, se ejecuta el intercambio al tipo de cambio pactado, independientemente del tipo de cambio spot.</li>
+        </ul>
+      </div>
+
+      <!-- Costos -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">💰</div>
+          <h3>Costos Asociados</h3>
+        </div>
+        <ul>
+          <li><strong>Spread bid-ask:</strong> margen que cobra el banco entre precio de compra y venta (costo implícito principal).</li>
+          <li><strong>Puntos forward:</strong> prima o descuento derivado del diferencial de tasas de interés.</li>
+          <li><strong>Sin comisión explícita</strong> en la mayoría de casos; el costo está embebido en el spread.</li>
+          <li><strong>Costo de oportunidad:</strong> si el tipo de cambio se mueve a favor, no se puede aprovechar.</li>
+          <li>Posible exigencia de <strong>garantía o línea de crédito</strong> por parte del banco.</li>
+        </ul>
+      </div>
+
+      <!-- Ejemplo -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🏭</div>
+          <h3>Ejemplo Práctico</h3>
+        </div>
+        <ul>
+          <li>Un importador colombiano debe pagar <strong>USD 100,000</strong> en 90 días.</li>
+          <li>Tasa spot: COP 4,200/USD. El banco cotiza forward a <strong>COP 4,250/USD</strong>.</li>
+          <li>El importador fija su costo en <strong>COP 425,000,000</strong>, eliminando la incertidumbre del tipo de cambio.</li>
+          <li>Si el dólar sube a 4,400 → ahorra COP 15M. Si baja a 4,100 → paga COP 15M más de lo que hubiera pagado en spot.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ════════ SWAPS ════════ -->
+    <div class="instrument swap">
+      <div class="instrument-header">
+        <span class="emoji">🔀</span>
+        <h2>Swaps de Divisas</h2>
+        <span class="subtitle">Currency Swaps</span>
+      </div>
+
+      <!-- Definición -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">📌</div>
+          <h3>Definición</h3>
+        </div>
+        <ul>
+          <li>Acuerdo entre dos partes para <strong>intercambiar flujos de efectivo</strong> en distintas monedas durante un período determinado.</li>
+          <li>Combina un intercambio inicial de principal, pagos periódicos de intereses y un intercambio final de principal.</li>
+        </ul>
+      </div>
+
+      <!-- Características -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">⚙️</div>
+          <h3>Características Principales</h3>
+        </div>
+        <ul>
+          <li><strong>Bilateral y OTC:</strong> negociado entre las partes (usualmente con intermediación bancaria).</li>
+          <li><strong>Plazo típico:</strong> de 1 a 15 años; ideal para exposiciones de <strong>largo plazo</strong>.</li>
+          <li><strong>Intercambio de principal:</strong> a diferencia de otros derivados, sí hay intercambio real de los montos nominales.</li>
+          <li><strong>Flujos periódicos:</strong> pagos de intereses fijos o variables en cada moneda durante la vida del contrato.</li>
+          <li><strong>Flexible:</strong> se adapta a las necesidades específicas de financiamiento y cobertura.</li>
+          <li><strong>Riesgo de contraparte:</strong> presente, aunque mitigable con colaterales y cámaras de compensación.</li>
+        </ul>
+      </div>
+
+      <!-- Procedimiento -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🔄</div>
+          <h3>Procedimiento Operativo</h3>
+        </div>
+        <ul>
+          <li><strong>1.</strong> Dos empresas con necesidades opuestas de moneda son conectadas (usualmente por un banco dealer).</li>
+          <li><strong>2.</strong> Se acuerda el monto nocional en cada moneda al tipo de cambio vigente.</li>
+          <li><strong>3.</strong> <strong>Intercambio inicial:</strong> las partes intercambian los montos principales.</li>
+          <li><strong>4.</strong> <strong>Pagos periódicos:</strong> cada parte paga intereses en la moneda que recibió (fija vs. fija, o fija vs. variable).</li>
+          <li><strong>5.</strong> <strong>Intercambio final:</strong> al vencimiento, se devuelven los principales originales al tipo de cambio inicial.</li>
+        </ul>
+      </div>
+
+      <!-- Costos -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">💰</div>
+          <h3>Costos Asociados</h3>
+        </div>
+        <ul>
+          <li><strong>Spread del intermediario:</strong> el banco cobra un margen por intermediar y asumir parte del riesgo.</li>
+          <li><strong>Diferencial de tasas:</strong> el costo neto depende de la diferencia entre tasas de interés de ambas monedas.</li>
+          <li><strong>Comisiones de estructuración:</strong> pueden aplicarse al diseñar contratos complejos.</li>
+          <li><strong>Costos de colateral:</strong> margen o garantía requerida por la contraparte o cámara de compensación.</li>
+          <li><strong>Costos legales:</strong> documentación ISDA (acuerdo marco estándar para derivados OTC).</li>
+        </ul>
+      </div>
+
+      <!-- Ejemplo -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🏭</div>
+          <h3>Ejemplo Práctico</h3>
+        </div>
+        <ul>
+          <li>Empresa colombiana exportadora tiene ingresos en USD pero deuda en <strong>COP a tasa fija</strong>.</li>
+          <li>Empresa estadounidense tiene ingresos en COP pero necesita pagar obligaciones en <strong>USD</strong>.</li>
+          <li>Ambas acuerdan un swap: la colombiana paga USD y recibe COP; la estadounidense hace lo opuesto.</li>
+          <li>Cada empresa <strong>reduce su exposición cambiaria</strong> natural y posiblemente obtiene mejores condiciones de financiamiento.</li>
+        </ul>
+      </div>
+
+      <!-- Tipos -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">📂</div>
+          <h3>Tipos de Swaps</h3>
+        </div>
+        <ul>
+          <li><strong>Fixed-for-fixed:</strong> ambas partes pagan tasa fija en sus respectivas monedas.</li>
+          <li><strong>Fixed-for-floating:</strong> una parte paga tasa fija y la otra paga variable (ej: SOFR, LIBOR).</li>
+          <li><strong>FX Swap (corto plazo):</strong> combinación de una operación spot + forward inverso; común para liquidez de corto plazo.</li>
+          <li><strong>Cross-Currency Basis Swap:</strong> intercambio de tasas flotantes en diferentes monedas más un margen (basis).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ════════ FUTUROS ════════ -->
+    <div class="instrument future">
+      <div class="instrument-header">
+        <span class="emoji">📊</span>
+        <h2>Contratos a Futuro</h2>
+        <span class="subtitle">Futures</span>
+      </div>
+
+      <!-- Definición -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">📌</div>
+          <h3>Definición</h3>
+        </div>
+        <ul>
+          <li>Contrato <strong>estandarizado</strong> negociado en una bolsa de valores para comprar o vender una divisa a un precio fijo en una fecha futura.</li>
+          <li>Funcionalmente similar al forward, pero con <strong>regulación, transparencia y liquidez</strong> de un mercado organizado.</li>
+        </ul>
+      </div>
+
+      <!-- Características -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">⚙️</div>
+          <h3>Características Principales</h3>
+        </div>
+        <ul>
+          <li><strong>Estandarizado:</strong> montos, fechas de vencimiento y divisas definidos por la bolsa (ej: CME Group).</li>
+          <li><strong>Negociado en bolsa:</strong> mercado centralizado con total transparencia de precios.</li>
+          <li><strong>Cámara de compensación:</strong> elimina el riesgo de contraparte al actuar como intermediario.</li>
+          <li><strong>Mark-to-market diario:</strong> las ganancias y pérdidas se liquidan cada día.</li>
+          <li><strong>Alta liquidez:</strong> se puede entrar y salir de la posición fácilmente antes del vencimiento.</li>
+          <li><strong>Margen inicial y de mantenimiento:</strong> se requiere depósito en garantía que se ajusta diariamente.</li>
+        </ul>
+      </div>
+
+      <!-- Procedimiento -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🔄</div>
+          <h3>Procedimiento Operativo</h3>
+        </div>
+        <ul>
+          <li><strong>1.</strong> La empresa abre una cuenta con un <strong>bróker autorizado</strong> de la bolsa de futuros.</li>
+          <li><strong>2.</strong> Deposita el <strong>margen inicial</strong> (generalmente 2%–10% del valor nocional).</li>
+          <li><strong>3.</strong> Coloca una orden de compra (posición larga) o venta (posición corta) del contrato de futuros.</li>
+          <li><strong>4.</strong> Cada día la cámara realiza el <strong>mark-to-market</strong>: abona ganancias o debita pérdidas.</li>
+          <li><strong>5.</strong> Si el margen cae debajo del <strong>margen de mantenimiento</strong>, se recibe un margin call.</li>
+          <li><strong>6.</strong> Al vencimiento: entrega física de la divisa o liquidación financiera (cash settlement).</li>
+        </ul>
+      </div>
+
+      <!-- Costos -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">💰</div>
+          <h3>Costos Asociados</h3>
+        </div>
+        <ul>
+          <li><strong>Comisión del bróker:</strong> tarifa fija por contrato (típicamente USD 1–5 por contrato).</li>
+          <li><strong>Margen inicial:</strong> capital inmovilizado como garantía (costo de oportunidad).</li>
+          <li><strong>Costos de financiamiento:</strong> si se requiere fondear margin calls durante la vida del contrato.</li>
+          <li><strong>Tarifas de la bolsa:</strong> fees de exchange y clearing por operación.</li>
+          <li><strong>Riesgo de base:</strong> diferencia entre el precio del futuro y el spot que puede generar costos de cobertura imperfecta.</li>
+        </ul>
+      </div>
+
+      <!-- Ejemplo -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🏭</div>
+          <h3>Ejemplo Práctico</h3>
+        </div>
+        <ul>
+          <li>Exportador colombiano recibirá <strong>EUR 500,000</strong> en 3 meses por venta de café.</li>
+          <li>Vende <strong>4 contratos</strong> de futuros EUR/USD en el CME (cada contrato = EUR 125,000).</li>
+          <li>Si el EUR se deprecia, la pérdida en ingresos se <strong>compensa con ganancias</strong> en la posición corta de futuros.</li>
+          <li>Al vencimiento, cierra la posición de futuros y convierte sus EUR en el mercado spot.</li>
+        </ul>
+      </div>
+
+      <!-- Bolsas -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon">🏛️</div>
+          <h3>Principales Bolsas</h3>
+        </div>
+        <ul>
+          <li><strong>CME Group (Chicago):</strong> mayor mercado de futuros de divisas del mundo.</li>
+          <li><strong>ICE (Intercontinental Exchange):</strong> futuros de divisas y commodities.</li>
+          <li><strong>Eurex (Europa):</strong> derivados financieros estandarizados.</li>
+          <li><strong>BVC / Set-FX (Colombia):</strong> mercado local de derivados estandarizados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── COMPARISON TABLE ─── -->
+  <div class="comparison-section">
+    <h2>Cuadro Comparativo</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Forward</th>
+            <th>Swap</th>
+            <th>Futuro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mercado</td>
+            <td>OTC (extrabursátil)</td>
+            <td>OTC (extrabursátil)</td>
+            <td>Bolsa (centralizado)</td>
+          </tr>
+          <tr>
+            <td>Estandarización</td>
+            <td>No — a la medida</td>
+            <td>No — a la medida</td>
+            <td>Sí — contratos estándar</td>
+          </tr>
+          <tr>
+            <td>Plazo habitual</td>
+            <td>30 días – 1 año</td>
+            <td>1 – 15 años</td>
+            <td>Trimestral (Mar, Jun, Sep, Dic)</td>
+          </tr>
+          <tr>
+            <td>Liquidez</td>
+            <td>Baja (sin mercado secundario)</td>
+            <td>Baja-media</td>
+            <td>Alta (mercado activo)</td>
+          </tr>
+          <tr>
+            <td>Riesgo contraparte</td>
+            <td>Alto (depende de la solvencia)</td>
+            <td>Medio (mitigable con colateral)</td>
+            <td>Mínimo (cámara de compensación)</td>
+          </tr>
+          <tr>
+            <td>Liquidación</td>
+            <td>Al vencimiento únicamente</td>
+            <td>Periódica + al vencimiento</td>
+            <td>Mark-to-market diario</td>
+          </tr>
+          <tr>
+            <td>Flexibilidad</td>
+            <td>Máxima</td>
+            <td>Alta</td>
+            <td>Limitada (contratos fijos)</td>
+          </tr>
+          <tr>
+            <td>Regulación</td>
+            <td>Mínima</td>
+            <td>Moderada (Dodd-Frank, EMIR)</td>
+            <td>Estricta (bolsa + regulador)</td>
+          </tr>
+          <tr>
+            <td>Ideal para</td>
+            <td>Cobertura puntual y precisa de importaciones/exportaciones</td>
+            <td>Gestión de flujos recurrentes en moneda extranjera a largo plazo</td>
+            <td>Cobertura estandarizada con alta liquidez y bajo riesgo de contraparte</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    Elaborado para la asignatura de Finanzas Internacionales — ECACEN, UNAD 2026
+  </footer>
+</div>
+</body>
+</html>
